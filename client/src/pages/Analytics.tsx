@@ -25,7 +25,7 @@ export function Analytics() {
   const { data: categories } = useCategories();
   const [range, setRange] = useState("6");
   const [month, setMonth] = useState(currentMonth());
-  const shared = useMemo(() => (expenses ?? []).filter((e) => e.expense_type === "shared"), [expenses]);
+  const shared = useMemo(() => (expenses ?? []).filter((e) => e.type === "shared"), [expenses]);
 
   const trend = useMemo(() => {
     const n = Number(range);

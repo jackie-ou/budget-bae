@@ -78,9 +78,9 @@ export function ExpenseForm({ expense, onDone }: { expense: Expense | null; onDo
   const [pickedCategory, setCategory] = useState(expense?.category ?? "");
   // New expenses default to the first category until one is picked.
   const category = pickedCategory || categories?.[0]?.name || "";
-  const [type, setType] = useState<ExpenseType>(expense?.expense_type ?? "shared");
+  const [type, setType] = useState<ExpenseType>(expense?.type ?? "shared");
   const [card, setCard] = useState<Person>(expense?.card_owner ?? "dorothy");
-  const [owner, setOwner] = useState<Person | "">(expense?.personal_owner ?? "");
+  const [owner, setOwner] = useState<Person | "">(expense?.purchase_owner ?? "");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -107,9 +107,9 @@ export function ExpenseForm({ expense, onDone }: { expense: Expense | null; onDo
           amount: Math.round(amt * 100) / 100,
           expense_date: dateStr,
           category,
-          expense_type: type,
+          type,
           card_owner: card,
-          personal_owner: type === "individual" ? (owner as Person) : null,
+          purchase_owner: type === "individual" ? (owner as Person) : null,
         },
       },
       {

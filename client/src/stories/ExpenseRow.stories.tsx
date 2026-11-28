@@ -22,9 +22,9 @@ const meta = {
       amount: 50,
       expense_date: "2026-11-06",
       category: "Dining Out",
-      expense_type: "shared",
+      type: "shared",
       card_owner: "jackie",
-      personal_owner: null,
+      purchase_owner: null,
     },
   },
 } satisfies Meta<typeof ExpenseRow>;
@@ -42,9 +42,9 @@ export const Individual: Story = {
       amount: 30,
       expense_date: "2026-11-05",
       category: "Transportation",
-      expense_type: "individual",
+      type: "individual",
       card_owner: "dorothy",
-      personal_owner: "jackie",
+      purchase_owner: "jackie",
     },
   },
 };

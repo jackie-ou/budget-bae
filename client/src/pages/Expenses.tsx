@@ -38,7 +38,7 @@ export function Expenses() {
       (e) =>
         (month === "all" || monthKey(e.expense_date) === month) &&
         (category === "all" || e.category === category) &&
-        (type === "all" || e.expense_type === type) &&
+        (type === "all" || e.type === type) &&
         (card === "all" || e.card_owner === card) &&
         (!term || e.title.toLowerCase().includes(term)),
     );

@@ -39,12 +39,12 @@ export function spending(expenses: Expense[]) {
   for (const e of expenses) {
     const a = Number(e.amount);
     household += a;
-    if (e.expense_type === "shared") {
+    if (e.type === "shared") {
       shared += a;
       dorothy += a / 2;
       jackie += a / 2;
-    } else if (e.personal_owner === "dorothy") dorothy += a;
-    else if (e.personal_owner === "jackie") jackie += a;
+    } else if (e.purchase_owner === "dorothy") dorothy += a;
+    else if (e.purchase_owner === "jackie") jackie += a;
   }
   return {
     household: round(household),
@@ -83,13 +83,13 @@ export function settle(expenses: Expense[]): Settlement {
     P_JD = 0;
   for (const e of expenses) {
     const a = Number(e.amount);
-    if (e.expense_type === "shared") {
+    if (e.type === "shared") {
       sharedTotal += a;
       if (e.card_owner === "dorothy") J_D += a;
       else J_J += a;
     } else {
-      if (e.personal_owner === "dorothy" && e.card_owner === "jackie") P_DJ += a;
-      if (e.personal_owner === "jackie" && e.card_owner === "dorothy") P_JD += a;
+      if (e.purchase_owner === "dorothy" && e.card_owner === "jackie") P_DJ += a;
+      if (e.purchase_owner === "jackie" && e.card_owner === "dorothy") P_JD += a;
     }
   }
   const T = sharedTotal / 2;

@@ -14,10 +14,11 @@ export interface Expense {
   /** "YYYY-MM-DD" */
   expense_date: string;
   category: string;
-  expense_type: ExpenseType;
+  /** Whether the purchase is split between both people or belongs to one. */
+  type: ExpenseType;
   card_owner: Person;
-  /** Set only for individual expenses. */
-  personal_owner: Person | null;
+  /** Who the purchase is for. Set only for individual expenses. */
+  purchase_owner: Person | null;
   created_at?: string;
 }
 

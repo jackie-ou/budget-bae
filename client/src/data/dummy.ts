@@ -74,15 +74,15 @@ const monthsAgo = (n: number) => subMonths(new Date(), n);
 
 function toExpenses(rows: Row[], monthsBack: number, scale = 1): Expense[] {
   const month = monthsAgo(monthsBack);
-  return rows.map(([title, amount, day, category, expense_type, card_owner, personal_owner], i) => ({
+  return rows.map(([title, amount, day, category, type, card_owner, purchase_owner], i) => ({
     id: `dummy-${monthsBack}-${i}`,
     title,
     amount: Math.round(amount * scale * 100) / 100,
     expense_date: format(setDate(month, day), "yyyy-MM-dd"),
     category,
-    expense_type,
+    type,
     card_owner,
-    personal_owner,
+    purchase_owner,
     created_at: setDate(month, day).toISOString(),
   }));
 }

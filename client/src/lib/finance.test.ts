@@ -9,9 +9,9 @@ const e = (p: Partial<Expense>): Expense => ({
   amount: 0,
   expense_date: "2026-11-02",
   category: "Groceries",
-  expense_type: "shared",
+  type: "shared",
   card_owner: "dorothy",
-  personal_owner: null,
+  purchase_owner: null,
   ...p,
 });
 
@@ -20,8 +20,8 @@ describe("settlement", () => {
     const s = settle([
       e({ amount: 800, card_owner: "dorothy" }),
       e({ amount: 200, card_owner: "jackie" }),
-      e({ amount: 40, expense_type: "individual", card_owner: "jackie", personal_owner: "dorothy" }),
-      e({ amount: 80, expense_type: "individual", card_owner: "dorothy", personal_owner: "jackie" }),
+      e({ amount: 40, type: "individual", card_owner: "jackie", purchase_owner: "dorothy" }),
+      e({ amount: 80, type: "individual", card_owner: "dorothy", purchase_owner: "jackie" }),
     ]);
     expect(s.T).toBe(500);
     expect(s.D_raw).toBe(-260);
@@ -40,7 +40,7 @@ describe("spending responsibility", () => {
   it("splits shared 50/50 and ignores the card owner for individual", () => {
     const s = spending([
       e({ amount: 100 }),
-      e({ amount: 80, expense_type: "individual", card_owner: "jackie", personal_owner: "dorothy" }),
+      e({ amount: 80, type: "individual", card_owner: "jackie", purchase_owner: "dorothy" }),
     ]);
     expect(s).toEqual({ household: 180, dorothy: 130, jackie: 50, shared: 100 });
   });
