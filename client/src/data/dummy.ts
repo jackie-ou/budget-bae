@@ -32,19 +32,19 @@ type Row = [
 
 /**
  * Current month. Settles to "Jackie pays Dorothy $380":
- * shared $1,000 (Dorothy's card $800 / Jackie's card $200),
+ * joint $1,000 (Dorothy's card $800 / Jackie's card $200),
  * Dorothy's personal on Jackie's card $40, Jackie's personal on Dorothy's card $80.
  */
 const CURRENT_MONTH: Row[] = [
-  ["Costco groceries", 100, 2, "Groceries", "shared", "dorothy", null],
-  ["Electric bill", 180, 3, "Utilities & Bills", "shared", "dorothy", null],
-  ["Trader Joe's run", 145, 4, "Groceries", "shared", "dorothy", null],
-  ["Internet & streaming", 125, 5, "Utilities & Bills", "shared", "dorothy", null],
-  ["Date night at Osteria", 150, 5, "Dining Out", "shared", "dorothy", null],
-  ["Target home restock", 100, 6, "Home & Supplies", "shared", "dorothy", null],
-  ["Gas", 60, 3, "Transportation", "shared", "jackie", null],
-  ["Concert tickets", 90, 4, "Entertainment", "shared", "jackie", null],
-  ["Thai takeout", 50, 6, "Dining Out", "shared", "jackie", null],
+  ["Costco groceries", 100, 2, "Groceries", "joint", "dorothy", null],
+  ["Electric bill", 180, 3, "Utilities & Bills", "joint", "dorothy", null],
+  ["Trader Joe's run", 145, 4, "Groceries", "joint", "dorothy", null],
+  ["Internet & streaming", 125, 5, "Utilities & Bills", "joint", "dorothy", null],
+  ["Date night at Osteria", 150, 5, "Dining Out", "joint", "dorothy", null],
+  ["Target home restock", 100, 6, "Home & Supplies", "joint", "dorothy", null],
+  ["Gas", 60, 3, "Transportation", "joint", "jackie", null],
+  ["Concert tickets", 90, 4, "Entertainment", "joint", "jackie", null],
+  ["Thai takeout", 50, 6, "Dining Out", "joint", "jackie", null],
   ["Book club novel", 40, 4, "Entertainment", "individual", "jackie", "dorothy"],
   ["Video game", 50, 2, "Entertainment", "individual", "dorothy", "jackie"],
   ["Car wash", 30, 5, "Transportation", "individual", "dorothy", "jackie"],
@@ -54,16 +54,16 @@ const CURRENT_MONTH: Row[] = [
 
 /** Repeated for each of the previous five months, scaled up 7% per month back. */
 const PAST_MONTH: Row[] = [
-  ["Costco groceries", 210, 3, "Groceries", "shared", "dorothy", null],
-  ["Whole Foods", 95, 13, "Groceries", "shared", "jackie", null],
-  ["Electric bill", 160, 6, "Utilities & Bills", "shared", "dorothy", null],
-  ["Water & trash", 70, 9, "Utilities & Bills", "shared", "jackie", null],
-  ["Brunch with friends", 88, 15, "Dining Out", "shared", "jackie", null],
-  ["Pizza night", 42, 21, "Dining Out", "shared", "dorothy", null],
-  ["Cleaning supplies", 55, 11, "Home & Supplies", "shared", "dorothy", null],
-  ["Movie night", 36, 19, "Entertainment", "shared", "jackie", null],
-  ["Gas", 62, 7, "Transportation", "shared", "jackie", null],
-  ["Gas", 58, 23, "Transportation", "shared", "dorothy", null],
+  ["Costco groceries", 210, 3, "Groceries", "joint", "dorothy", null],
+  ["Whole Foods", 95, 13, "Groceries", "joint", "jackie", null],
+  ["Electric bill", 160, 6, "Utilities & Bills", "joint", "dorothy", null],
+  ["Water & trash", 70, 9, "Utilities & Bills", "joint", "jackie", null],
+  ["Brunch with friends", 88, 15, "Dining Out", "joint", "jackie", null],
+  ["Pizza night", 42, 21, "Dining Out", "joint", "dorothy", null],
+  ["Cleaning supplies", 55, 11, "Home & Supplies", "joint", "dorothy", null],
+  ["Movie night", 36, 19, "Entertainment", "joint", "jackie", null],
+  ["Gas", 62, 7, "Transportation", "joint", "jackie", null],
+  ["Gas", 58, 23, "Transportation", "joint", "dorothy", null],
   ["Sephora", 80, 10, "Home & Supplies", "individual", "jackie", "dorothy"],
   ["Video game", 50, 16, "Entertainment", "individual", "dorothy", "jackie"],
   ["Haircut", 45, 18, "Home & Supplies", "individual", "dorothy", "dorothy"],

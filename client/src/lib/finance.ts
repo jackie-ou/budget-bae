@@ -30,17 +30,17 @@ export const inMonth = (expenses: Expense[], key: string) =>
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
-/** Spending responsibility: 50% of shared + 100% of own individual. Card owner is irrelevant. */
+/** Spending responsibility: 50% of joint + 100% of own individual. Card owner is irrelevant. */
 export function spending(expenses: Expense[]) {
   let household = 0,
     dorothy = 0,
     jackie = 0,
-    shared = 0;
+    joint = 0;
   for (const e of expenses) {
     const a = Number(e.amount);
     household += a;
-    if (e.type === "shared") {
-      shared += a;
+    if (e.type === "joint") {
+      joint += a;
       dorothy += a / 2;
       jackie += a / 2;
     } else if (e.purchase_owner === "dorothy") dorothy += a;
@@ -50,18 +50,18 @@ export function spending(expenses: Expense[]) {
     household: round(household),
     dorothy: round(dorothy),
     jackie: round(jackie),
-    shared: round(shared),
+    joint: round(joint),
   };
 }
 
 export interface Settlement {
-  /** Total of all shared expenses. */
-  sharedTotal: number;
-  /** Each person's share of shared expenses (sharedTotal / 2). */
+  /** Total of all joint expenses. */
+  jointTotal: number;
+  /** Each person's share of joint expenses (jointTotal / 2). */
   T: number;
-  /** Shared expenses paid on Dorothy's card. */
+  /** Joint expenses paid on Dorothy's card. */
   J_D: number;
-  /** Shared expenses paid on Jackie's card. */
+  /** Joint expenses paid on Jackie's card. */
   J_J: number;
   /** Dorothy's personal expenses paid on Jackie's card. */
   P_DJ: number;
@@ -76,15 +76,15 @@ export interface Settlement {
 }
 
 export function settle(expenses: Expense[]): Settlement {
-  let sharedTotal = 0,
+  let jointTotal = 0,
     J_D = 0,
     J_J = 0,
     P_DJ = 0,
     P_JD = 0;
   for (const e of expenses) {
     const a = Number(e.amount);
-    if (e.type === "shared") {
-      sharedTotal += a;
+    if (e.type === "joint") {
+      jointTotal += a;
       if (e.card_owner === "dorothy") J_D += a;
       else J_J += a;
     } else {
@@ -92,13 +92,13 @@ export function settle(expenses: Expense[]): Settlement {
       if (e.purchase_owner === "jackie" && e.card_owner === "dorothy") P_JD += a;
     }
   }
-  const T = sharedTotal / 2;
+  const T = jointTotal / 2;
   const D_raw = T - J_D + P_DJ;
   const J_raw = T - J_J + P_JD;
   const D_owed = Math.max(D_raw, 0);
   const J_owed = Math.max(J_raw, 0);
   return {
-    sharedTotal: round(sharedTotal),
+    jointTotal: round(jointTotal),
     T: round(T),
     J_D: round(J_D),
     J_J: round(J_J),

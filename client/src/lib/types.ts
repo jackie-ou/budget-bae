@@ -5,7 +5,7 @@
  */
 
 export type Person = "dorothy" | "jackie";
-export type ExpenseType = "shared" | "individual";
+export type ExpenseType = "joint" | "individual";
 
 export interface Expense {
   id: string;
