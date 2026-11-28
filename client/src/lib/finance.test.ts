@@ -9,7 +9,7 @@ const e = (p: Partial<Expense>): Expense => ({
   amount: 0,
   expense_date: "2026-11-02",
   category: "Groceries",
-  type: "shared",
+  type: "joint",
   card_owner: "dorothy",
   purchase_owner: null,
   ...p,
@@ -37,12 +37,12 @@ describe("settlement", () => {
 });
 
 describe("spending responsibility", () => {
-  it("splits shared 50/50 and ignores the card owner for individual", () => {
+  it("splits joint 50/50 and ignores the card owner for individual", () => {
     const s = spending([
       e({ amount: 100 }),
       e({ amount: 80, type: "individual", card_owner: "jackie", purchase_owner: "dorothy" }),
     ]);
-    expect(s).toEqual({ household: 180, dorothy: 130, jackie: 50, shared: 100 });
+    expect(s).toEqual({ household: 180, dorothy: 130, jackie: 50, joint: 100 });
   });
 });
 

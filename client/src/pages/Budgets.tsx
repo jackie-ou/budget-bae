@@ -47,7 +47,7 @@ export function Budgets() {
 
   return (
     <>
-      <PageHeader title="Budgets" subtitle="Personal spending includes each person's half of shared costs.">
+      <PageHeader title="Budgets" subtitle="Personal spending includes each person's half of joint costs.">
         <MonthPicker value={month} onChange={setMonth} />
       </PageHeader>
       <div className="grid gap-4 md:grid-cols-3">

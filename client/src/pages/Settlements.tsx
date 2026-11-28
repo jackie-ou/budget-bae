@@ -98,9 +98,9 @@ export function Settlements() {
       )}
 
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
-        <MiniStat label="Total shared expenses" value={st.sharedTotal} />
-        <MiniStat label="Shared on Dorothy's card" value={st.J_D} />
-        <MiniStat label="Shared on Jackie's card" value={st.J_J} />
+        <MiniStat label="Total joint expenses" value={st.jointTotal} />
+        <MiniStat label="Joint on Dorothy's card" value={st.J_D} />
+        <MiniStat label="Joint on Jackie's card" value={st.J_J} />
         <MiniStat label="Dorothy's personal, paid by Jackie" value={st.P_DJ} />
         <MiniStat label="Jackie's personal, paid by Dorothy" value={st.P_JD} />
         <MiniStat label="Dorothy owes Jackie" value={st.D_owed} />
@@ -166,21 +166,21 @@ function Breakdown({ s }: { s: Settlement }) {
   const who = settlementSentence(s.net);
   return (
     <div className="grid gap-3">
-      <Step n={1} title="Shared expenses">
-        <Row label="Total shared expenses" value={s.sharedTotal} />
+      <Step n={1} title="Joint expenses">
+        <Row label="Total joint expenses" value={s.jointTotal} />
         <Row sign="÷" label="Split between two" value="2" />
         <Row sign="=" label="Each person's share (T)" value={s.T} strong />
       </Step>
       <Step n={2} title="Dorothy owes Jackie">
         <Row label="Dorothy's share (T)" value={s.T} />
-        <Row sign="−" label="Shared paid on Dorothy's card" value={s.J_D} />
+        <Row sign="−" label="Joint paid on Dorothy's card" value={s.J_D} />
         <Row sign="+" label="Dorothy's personal on Jackie's card" value={s.P_DJ} />
         <Row sign="=" label="Raw result" value={s.D_raw} strong />
         <Row sign="↳" label="Can't go below zero" value={s.D_owed} strong />
       </Step>
       <Step n={3} title="Jackie owes Dorothy">
         <Row label="Jackie's share (T)" value={s.T} />
-        <Row sign="−" label="Shared paid on Jackie's card" value={s.J_J} />
+        <Row sign="−" label="Joint paid on Jackie's card" value={s.J_J} />
         <Row sign="+" label="Jackie's personal on Dorothy's card" value={s.P_JD} />
         <Row sign="=" label="Raw result" value={s.J_raw} strong />
         <Row sign="↳" label="Can't go below zero" value={s.J_owed} strong />

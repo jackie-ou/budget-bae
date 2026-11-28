@@ -22,7 +22,7 @@ const meta = {
       amount: 50,
       expense_date: "2026-11-06",
       category: "Dining Out",
-      type: "shared",
+      type: "joint",
       card_owner: "jackie",
       purchase_owner: null,
     },
@@ -32,7 +32,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Shared: Story = {};
+export const Joint: Story = {};
 
 export const Individual: Story = {
   args: {

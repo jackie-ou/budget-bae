@@ -25,21 +25,21 @@ export function Analytics() {
   const { data: categories } = useCategories();
   const [range, setRange] = useState("6");
   const [month, setMonth] = useState(currentMonth());
-  const shared = useMemo(() => (expenses ?? []).filter((e) => e.type === "shared"), [expenses]);
+  const joint = useMemo(() => (expenses ?? []).filter((e) => e.type === "joint"), [expenses]);
 
   const trend = useMemo(() => {
     const n = Number(range);
     return Array.from({ length: n }, (_, i) => shiftMonth(currentMonth(), i - n + 1)).map((m) => ({
       month: monthShort(m),
-      total: Math.round(inMonth(shared, m).reduce((sum, e) => sum + e.amount, 0) * 100) / 100,
+      total: Math.round(inMonth(joint, m).reduce((sum, e) => sum + e.amount, 0) * 100) / 100,
     }));
-  }, [shared, range]);
+  }, [joint, range]);
 
   const byCategory = useMemo(() => {
     // The first six categories each own a color; any beyond that fold into "Other".
     const colorOf = new Map((categories ?? []).slice(0, SLOTS.length).map((c, i) => [c.name, SLOTS[i]]));
     const totals = new Map<string, { name: string; color: string; value: number }>();
-    for (const e of inMonth(shared, month)) {
+    for (const e of inMonth(joint, month)) {
       const color = colorOf.get(e.category);
       const key = color ? e.category : OTHER.name;
       const row = totals.get(key) ?? { name: key, color: color ?? OTHER.color, value: 0 };
@@ -51,11 +51,11 @@ export function Analytics() {
       .map((r) => ({ ...r, pct: total ? r.value / total : 0 }))
       .sort((a, b) => b.value - a.value);
     return { total, rows };
-  }, [shared, month, categories]);
+  }, [joint, month, categories]);
 
   return (
     <>
-      <PageHeader title="Analytics" subtitle="Shared expenses only — individual purchases are left out." />
+      <PageHeader title="Analytics" subtitle="Joint expenses only — individual purchases are left out." />
 
       <Panel>
         <div className="mb-4 flex items-center justify-between gap-2">
@@ -71,7 +71,7 @@ export function Analytics() {
             </SelectContent>
           </Select>
         </div>
-        <div className="h-72" role="img" aria-label={`Bar chart of shared spending for the last ${range} months`}>
+        <div className="h-72" role="img" aria-label={`Bar chart of joint spending for the last ${range} months`}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={trend} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke="var(--border)" />
@@ -92,7 +92,7 @@ export function Analytics() {
               />
               <Tooltip
                 cursor={{ fill: "var(--muted)" }}
-                formatter={(v) => [usd(Number(v)), "Shared spending"]}
+                formatter={(v) => [usd(Number(v)), "Joint spending"]}
                 contentStyle={tooltipStyle}
               />
               <Bar dataKey="total" fill="var(--chart-1)" radius={[4, 4, 0, 0]} maxBarSize={48} />
@@ -108,7 +108,7 @@ export function Analytics() {
         </div>
         {byCategory.rows.length === 0 ? (
           <p className="py-12 text-center text-sm text-muted-foreground">
-            No shared expenses in {monthLabel(month)}.
+            No joint expenses in {monthLabel(month)}.
           </p>
         ) : (
           <div className="grid items-center gap-6 md:grid-cols-2">
@@ -138,7 +138,7 @@ export function Analytics() {
               </div>
             </div>
             {/* Legend doubles as the data table for the chart. */}
-            <ul className="grid gap-2" aria-label={`Shared spending by category, ${monthLabel(month)}`}>
+            <ul className="grid gap-2" aria-label={`Joint spending by category, ${monthLabel(month)}`}>
               {byCategory.rows.map((r) => (
                 <li key={r.name} className="flex items-center gap-3 text-sm">
                   <span className="size-3 shrink-0 rounded-full" style={{ background: r.color }} aria-hidden />

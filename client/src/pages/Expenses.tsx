@@ -102,8 +102,8 @@ export function Expenses() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Shared & individual</SelectItem>
-              <SelectItem value="shared">Shared only</SelectItem>
+              <SelectItem value="all">Joint & individual</SelectItem>
+              <SelectItem value="joint">Joint only</SelectItem>
               <SelectItem value="individual">Individual only</SelectItem>
             </SelectContent>
           </Select>

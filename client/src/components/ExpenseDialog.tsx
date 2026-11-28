@@ -78,7 +78,7 @@ export function ExpenseForm({ expense, onDone }: { expense: Expense | null; onDo
   const [pickedCategory, setCategory] = useState(expense?.category ?? "");
   // New expenses default to the first category until one is picked.
   const category = pickedCategory || categories?.[0]?.name || "";
-  const [type, setType] = useState<ExpenseType>(expense?.type ?? "shared");
+  const [type, setType] = useState<ExpenseType>(expense?.type ?? "joint");
   const [card, setCard] = useState<Person>(expense?.card_owner ?? "dorothy");
   const [owner, setOwner] = useState<Person | "">(expense?.purchase_owner ?? "");
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -140,7 +140,7 @@ export function ExpenseForm({ expense, onDone }: { expense: Expense | null; onDo
           {expense ? "Edit expense" : "Add expense"}
         </DialogTitle>
         <DialogDescription>
-          Shared costs split 50/50. Individual costs belong to one person.
+          Joint costs split 50/50. Individual costs belong to one person.
         </DialogDescription>
       </DialogHeader>
 
@@ -242,10 +242,10 @@ export function ExpenseForm({ expense, onDone }: { expense: Expense | null; onDo
             aria-labelledby="expense-type-label"
           >
             <ToggleGroupItem
-              value="shared"
+              value="joint"
               className="rounded-xl border data-[state=on]:border-primary data-[state=on]:bg-accent"
             >
-              Shared
+              Joint
             </ToggleGroupItem>
             <ToggleGroupItem
               value="individual"
@@ -254,7 +254,7 @@ export function ExpenseForm({ expense, onDone }: { expense: Expense | null; onDo
               Individual
             </ToggleGroupItem>
           </ToggleGroup>
-          {type === "shared" && (
+          {type === "joint" && (
             <p className="rounded-xl bg-muted px-3 py-2 text-xs text-muted-foreground">
               Automatically split 50/50 between Dorothy and Jackie.
             </p>
