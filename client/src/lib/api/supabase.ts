@@ -48,3 +48,27 @@ interface SettlementRow {
   settled_at: string | null;
   net_transfer: number | null;
 }
+
+// Fetches the data from the users and categories tables before conversion
+// to app interface.
+export async function loadLookups() {
+  // Fetch data from the users and categories tables
+  const [usersResult, categoriesResult] = await Promise.all([
+    supabase
+      .from("users")
+      .select("id, name"),
+    supabase
+      .from("categories")
+      .select("id, name, sort_order"),
+  ]);
+
+  // Throw errors for failed queries
+  if (usersResult.error) throw usersResult.error;
+  if (categoriesResult.error) throw categoriesResult.error;
+
+  // Return fetched data
+  const users: UserRow[] = usersResult.data;
+  const categories: CategoryRow[] = categoriesResult.data;
+
+  return { users, categories };
+}
