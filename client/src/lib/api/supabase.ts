@@ -85,7 +85,7 @@ export async function loadLookups(): Promise<Lookups> {
     },
 
     idFromPerson(name) {
-      const user = users.find((u) => u.name === name);
+      const user = users.find((u) => u.name.toLowerCase() === name.toLowerCase());
       if (!user) throw new Error(`Unknown user name ${name}`);
       return user.id;
     },
