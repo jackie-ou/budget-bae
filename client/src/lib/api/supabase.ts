@@ -49,9 +49,16 @@ interface SettlementRow {
   net_transfer: number | null;
 }
 
+export interface Lookups {
+  personFromId(id: number): Person;
+  idFromPerson(person: Person): number;
+  categoryFromId(id: number): string;
+  idFromCategory(name: string): number;
+}
+
 // Fetches the data from the users and categories tables before conversion
 // to app interface.
-export async function loadLookups() {
+export async function loadLookups(): Promise<Lookups> {
   // Fetch data from the users and categories tables
   const [usersResult, categoriesResult] = await Promise.all([
     supabase
@@ -70,5 +77,29 @@ export async function loadLookups() {
   const users: UserRow[] = usersResult.data;
   const categories: CategoryRow[] = categoriesResult.data;
 
-  return { users, categories };
+  return {
+    personFromId(id) {
+      const user = users.find((u) => u.id === id);
+      if (!user) throw new Error(`Unknown user id ${id}`);
+      return user.name.toLowerCase() as Person;
+    },
+
+    idFromPerson(name) {
+      const user = users.find((u) => u.name === name);
+      if (!user) throw new Error(`Unknown user name ${name}`);
+      return user.id;
+    },
+
+    categoryFromId(id) {
+      const category = categories.find((c) => c.id === id);
+      if (!category) throw new Error(`Unknown category id ${id}`);
+      return category.name;
+    },
+
+    idFromCategory(name) {
+      const category = categories.find((c) => c.name === name);
+      if (!category) throw new Error(`Unknown category name ${name}`);
+      return category.id;
+    }
+  };
 }
